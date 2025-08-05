@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Timetable</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-adB59Nk3BMoUfvcmS_lCaZIZo5p8Y-7JsGE9vjAUkvRoOkE3xb7gjXn9XPWG15EZ4-A&usqp=CAU");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+        padding: 0;
+        margin-bottom: 60px;
+      }
+
+      header {
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 20px 0;
+        position: relative;
+      }
+
+      h1 {
+        margin: 0;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .timetable {
+        margin: 10px auto;
+        max-width: 850px;
+        margin-left: 230px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .subjects-table {
+        width: 400px;
+        height: 510px;
+        background-color: #fff;
+        padding: 39px 35px;
+        border-radius: 10px;
+        margin-left: 58px;
+        margin-top: -10px;
+        padding-top: 8px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px 20px;
+        text-align: center;
+      }
+
+      th {
+        background-color: #333;
+        color: #fff;
+      }
+
+      /* Footer styles */
+      footer {
+        background-color: #343a40;
+        color: #fff;
+        padding: 10px 0;
+        text-align: center;
+        margin-bottom: -60px;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .contact-info,
+      .social-media {
+        flex: 1;
+        padding: 0 20px;
+        margin-bottom: 20px;
+      }
+
+      .contact-info h5,
+      .social-media h5 {
+        color: #ffc107;
+      }
+
+      .contact-info p {
+        margin-bottom: 10px;
+      }
+
+      .social-media a {
+        color: #fff;
+        font-size: 24px;
+        margin-right: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .social-media a:hover {
+        color: #ffc107;
+      }
+
+      hr {
+        border-color: #fff;
+        margin: 20px 0;
+      }
+
+      .copyright {
+        font-size: 18px;
+      }
+      /* h2{
+            text-align: center;
+            padding-top: 0px;
+            padding-bottom: 20px;
+            padding-right: 40px;
+            margin-left: 450px;
+        } */
+
+      .back-button {
+        position: absolute;
+        top: 20px;
+        right: 1400px;
+        background-color: #c50202;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .back-button:hover {
+        background-color: #f23245;
+      }
+    </style>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+
+  </head>
+
+  <body>
+    <header>
+      <h1>Timetable</h1>
+      <button
+        class="back-button"
+        onclick="window.location.href = 'Sdashboard.php';"
+      >
+        Back
+      </button>
+    </header>
+    <main>
+      <div class="timetable">
+        <div class="timetable-content">
+          <!-- <h2>Timetable for 6th Semester 2024</h2> -->
+          <table style="background-color: white">
+            <tr>
+              <th>Time</th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday</th>
+              <th>Saturday</th>
+            </tr>
+            <tr>
+              <td><b>8:00 - 9:00 AM</b></td>
+              <td>RTIT</td>
+              <td>ST</td>
+              <td>ANDRIOD</td>
+              <td>RTIT</td>
+              <td>LAB</td>
+              <td>PROJECT</td>
+            </tr>
+            <tr>
+              <td><b>9:00 - 10:00 AM</b></td>
+              <td>ANDRIOD</td>
+              <td>RTIT</td>
+              <td>ADV JAVA</td>
+              <td>ST</td>
+              <td>ADV JAVA</td>
+              <td>ADD ON COURSES</td>
+            </tr>
+            <tr style="background-color: bisque">
+              <td><b>10:00 - 10:30 AM</b></td>
+              <td><b>B</b></td>
+              <td><b>R</b></td>
+              <td><b>E</b></td>
+              <td><b>A</b></td>
+              <td><b>K</b></td>
+              <td>--</td>
+            </tr>
+            <tr>
+              <td><b>10:30 - 11:30 AM</b></td>
+              <td>LAB</td>
+              <td>ADV JAVA</td>
+              <td>ST</td>
+              <td>ANDRIOD</td>
+              <td>RTIR</td>
+              <td>--</td>
+            </tr>
+            <tr>
+              <td><b>11:30 - 12:30 AM</b></td>
+              <td>ST</td>
+              <td>ANDRIOD</td>
+              <td>RTIT</td>
+              <td>ADV JAVA</td>
+              <td>ST</td>
+              <td>--</td>
+            </tr>
+            <!-- Add more rows for each time slot -->
+          </table>
+        </div>
+        <div class="subjects-table">
+          <h3>Subjects & Faculty</h3>
+          <table>
+            <tr>
+              <th>Subject</th>
+              <th>Faculty</th>
+            </tr>
+            <tr>
+              <td>RTIT</td>
+              <td>Mrs. Pratibha Patil</td>
+            </tr>
+            <tr>
+              <td>ST</td>
+              <td>Mr. Yogesh Kangale</td>
+            </tr>
+            <tr>
+              <td>ANDRIOD</td>
+              <td>Mr. Vishwnath Taware</td>
+            </tr>
+            <tr>
+              <td>ADV JAVA</td>
+              <td>Mrs. Neha Kulkarni</td>
+            </tr>
+            <tr>
+              <td>LAB</td>
+              <td>NNK, VST, YAK</td>
+            </tr>
+            <tr>
+              <td>PROJECT</td>
+              <td>NNK, PPP, VST, YAK</td>
+            </tr>
+            <!-- Add more rows for each subject and faculty -->
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="contact-info">
+          <h5>Contact Us</h5>
+          <p>Email: infoimcc@mespune.in</p>
+          <p>Phone: +91 20-25466271</p>
+        </div>
+        <div class="social-media">
+          <h5>Follow Us</h5>
+          <a href="https://www.facebook.com/messeniorcollege" target="_blank"
+            ><i class="bx bxl-facebook"></i
+          ></a>
+          <a href="https://www.instagram.com/messeniorcollege" target="_blank"
+            ><i class="bx bxl-instagram"></i
+          ></a>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">
+        &copy; 2024 MES's Senior College, Pune | BBA, BBA(CA), BBA(IB)
+      </p>
+    </footer>
+  </body>
+</html>

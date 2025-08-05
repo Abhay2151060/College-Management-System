@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Attendance Marking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url("https://www.slidekit.com/wp-content/uploads/2024/02/Google-Slide-Background-Simple.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .header {
+      background-color: #343a40;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .student-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-bottom: 80px;
+      margin-top: 40px;
+    }
+
+    .student {
+      flex-basis: calc(50% - 20px);
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .student h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #007bff;
+    }
+
+    .attendance-options {
+      display: flex;
+      justify-content: right;
+      margin-top: -10px;
+    }
+
+    .attendance-options label {
+      margin-right: 10px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .attendance-options input[type="radio"] {
+      display: none;
+    }
+
+    .attendance-options input[type="radio"]+label {
+      background-color: #ccc;
+      color: #333;
+      margin-top: -30px;
+    }
+
+    .attendance-options input[type="radio"]:checked+label {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #343a40;
+      color: #fff;
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .contact-info,
+    .social-media {
+      flex: 1;
+      padding: 0 20px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info h5,
+    .social-media h5 {
+      color: #ffc107;
+    }
+
+    .contact-info p {
+      margin-bottom: 10px;
+    }
+
+    .social-media a {
+      color: #fff;
+      font-size: 24px;
+      margin-right: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .social-media a:hover {
+      color: #ffc107;
+    }
+
+    hr {
+      border-color: #fff;
+      margin: 20px 0;
+    }
+
+    .copyright {
+      font-size: 18px;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 40px;
+      right: 1400px;
+      background-color: #c50202;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      background-color: #f23245;
+    }
+
+    /* Style for the submit button */
+    .submit-button {
+      background-color: #ff0000;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-button:hover {
+      background-color: #cc3030;
+    }
+
+    /* Positioning for the submit button */
+    .header-submit-button {
+      position: absolute;
+      top: 1070px;
+      right: 650px;
+    }
+
+    #date-selector {
+      position: absolute;
+      top: 115px;
+      right: 700px;
+      padding: 5px;
+      border: 2px solid #000000;
+      border-radius: 5px;
+      font-size: 16px;
+      color: #000000;
+      background-color: #fff;
+    }
+
+    #date-selector:focus {
+      outline: none;
+      border-color: #0056b3;
+    }
+  </style>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="header">
+    <h2>Mark Attendance</h2>
+    <button class="back-button" onclick="window.location.href = 'fdashboard.php';">
+      Back
+    </button>
+  </div>
+  <main>
+    <form method="post" action="attendance.php" onsubmit="return validateForm()">
+      <input type="date" id="date-selector" name="date" />
+      <div class="student-list">
+        <!-- Student 1 -->
+        <div class="student">
+          <h2>Yash Chauhan</h2>
+          <div class="attendance-options">
+            <input type="radio" id="yash-chauhan1-present" name="yash-chauhan1-attendance" value="present" />
+            <label for="yash-chauhan1-present">Present</label>
+            <input type="radio" id="yash-chauhan1-absent" name="yash-chauhan1-attendance" value="absent" />
+            <label for="yash-chauhan1-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 2 -->
+        <div class="student">
+          <h2>Shivraj Gaikwad</h2>
+          <div class="attendance-options">
+            <input type="radio" id="shivraj-gaikwad-present" name="shivraj-gaikwad-attendance" value="present" />
+            <label for="shivraj-gaikwad-present">Present</label>
+            <input type="radio" id="shivraj-gaikwad-absent" name="shivraj-gaikwad-attendance" value="absent" />
+            <label for="shivraj-gaikwad-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 3 -->
+        <div class="student">
+          <h2>Kanishk Gothi</h2>
+          <div class="attendance-options">
+            <input type="radio" id="kanishk-gothi-present" name="kanishk-gothi-attendance" value="present" />
+            <label for="kanishk-gothi-present">Present</label>
+            <input type="radio" id="kanishk-gothi-absent" name="kanishk-gothi-attendance" value="absent" />
+            <label for="kanishk-gothi-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 4 -->
+        <div class="student">
+          <h2>Abhay Solapure</h2>
+          <div class="attendance-options">
+            <input type="radio" id="abhay-solapure-present" name="abhay-solapure-attendance" value="present" />
+            <label for="abhay-solapure-present">Present</label>
+            <input type="radio" id="abhay-solapure-absent" name="abhay-solapure-attendance" value="absent" />
+            <label for="abhay-solapure-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 5 -->
+        <div class="student">
+          <h2>Dnyanu Bankar</h2>
+          <div class="attendance-options">
+            <input type="radio" id="dnyanu-bankar-present" name="dnyanu-bankar-attendance" value="present" />
+            <label for="dnyanu-bankar-present">Present</label>
+            <input type="radio" id="dnyanu-bankar-absent" name="dnyanu-bankar-attendance" value="absent" />
+            <label for="dnyanu-bankar-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 6 -->
+        <div class="student">
+          <h2>Jyotsna Mhade</h2>
+          <div class="attendance-options">
+            <input type="radio" id="jyotsna-mhade-present" name="jyotsna-mhade-attendance" value="present" />
+            <label for="jyotsna-mhade-present">Present</label>
+            <input type="radio" id="jyotsna-mhade-absent" name="jyotsna-mhade-attendance" value="absent" />
+            <label for="jyotsna-mhade-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 7 -->
+        <div class="student">
+          <h2>Jay Kale</h2>
+          <div class="attendance-options">
+            <input type="radio" id="jay-kale-present" name="jay-kale-attendance" value="present" />
+            <label for="jay-kale-present">Present</label>
+            <input type="radio" id="jay-kale-absent" name="jay-kale-attendance" value="absent" />
+            <label for="jay-kale-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Add more students similarly -->
+
+        <!-- Student 8 -->
+        <div class="student">
+          <h2>Prathmesh Kandhare</h2>
+          <div class="attendance-options">
+            <input type="radio" id="prathmesh-kandhare-present" name="prathmesh-kandhare-attendance" value="present" />
+            <label for="prathmesh-kandhare-present">Present</label>
+            <input type="radio" id="prathmesh-kandhare-absent" name="prathmesh-kandhare-attendance" value="absent" />
+            <label for="prathmesh-kandhare-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 9 -->
+        <div class="student">
+          <h2>Sayali Shinde</h2>
+          <div class="attendance-options">
+            <input type="radio" id="sayali-shinde-present" name="sayali-shinde-attendance" value="present" />
+            <label for="sayali-shinde-present">Present</label>
+            <input type="radio" id="sayali-shinde-absent" name="sayali-shinde-attendance" value="absent" />
+            <label for="sayali-shinde-absent">Absent</label>
+          </div>
+        </div>
+
+        <!-- Student 10 -->
+        <div class="student">
+          <h2>Aditya Bangale</h2>
+          <div class="attendance-options">
+            <input type="radio" id="aditya-bangale-present" name="aditya-bangale-attendance" value="present" />
+            <label for="aditya-bangale-present">Present</label>
+            <input type="radio" id="aditya-bangale-absent" name="aditya-bangale-attendance" value="absent" />
+            <label for="aditya-bangale-absent">Absent</label>
+          </div>
+        </div>
+      </div>
+      <button class="submit-button header-submit-button" type="submit">
+        Submit Attendance
+      </button>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="contact-info">
+        <h5>Contact Us</h5>
+        <p>Email: infoimcc@mespune.in</p>
+        <p>Phone: +91 20-25466271</p>
+      </div>
+      <div class="social-media">
+        <h5>Follow Us</h5>
+        <a href="https://www.facebook.com/messeniorcollege" target="_blank"><i class="bx bxl-facebook"></i></a>
+        <a href="https://www.instagram.com/messeniorcollege" target="_blank"><i class="bx bxl-instagram"></i></a>
+      </div>
+    </div>
+    <hr />
+    <p class="copyright">
+      &copy; 2024 MES's Senior College, Pune | BBA, BBA(CA), BBA(IB)
+    </p>
+  </footer>
+  <script>
+    function validateForm() {
+      // Get all radio button groups
+      var radioGroups = document.querySelectorAll(".attendance-options");
+
+      // Iterate through each group
+      for (var i = 0; i < radioGroups.length; i++) {
+        var radioGroup = radioGroups[i];
+        var radios = radioGroup.querySelectorAll('input[type="radio"]');
+        var isChecked = false;
+
+        // Check if any radio button is checked in the group
+        for (var j = 0; j < radios.length; j++) {
+          if (radios[j].checked) {
+            isChecked = true;
+            break;
+          }
+        }
+
+        // If no radio button is checked, display an alert and return false
+        if (!isChecked) {
+          alert("Please select attendance for all students.");
+          return false;
+        }
+      }
+
+      // If all groups have at least one option selected, return true
+      return true;
+    }
+    // JavaScript to automatically select the current date
+    window.onload = function () {
+      var dateSelector = document.getElementById("date-selector");
+      var today = new Date().toISOString().split("T")[0];
+      dateSelector.value = today;
+    };
+  </script>
+</body>
+
+</html>

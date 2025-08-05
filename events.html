@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Events | MES Senior College, Pune</title>
+  <!--link boxiconx file-->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <!-- Bootstrap CSS -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    nav {
+      background-color: #343a40;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+      margin-right: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffc107;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 20px;
+      position: relative;
+    }
+
+    .dropdown a:hover {
+      color: #ffc107;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #343a40;
+      min-width: 120px;
+      z-index: 1;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-content a {
+      color: #fff;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: background-color 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #555;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Image Gallery Section */
+    .container-gallery {
+      position: relative;
+      min-height: 100vh;
+      background: #ddd;
+      padding: 20px 0;
+    }
+
+    .container-gallery h1 {
+      font-size: 40px;
+      font-weight: normal;
+      color: #333;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .container-gallery span {
+      color: #ff7101;
+    }
+
+    .image-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .image-container .image {
+      height: 250px;
+      width: 350px;
+      border: 10px solid #fff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .image-container .image img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      transition: 0.2s linear;
+    }
+
+    .image-container .image:hover img {
+      transform: scale(1.1);
+    }
+
+    .popup-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.9);
+      height: 100%;
+      width: 100%;
+      z-index: 100;
+      display: none;
+    }
+
+    .popup-image span {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 40px;
+      font-weight: bolder;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .popup-image img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 5px solid #fff;
+      border-radius: 5px;
+      max-width: 80%;
+      max-height: 80%;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #343a40;
+      color: #fff;
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .contact-info,
+    .social-media {
+      flex: 1;
+      padding: 0 20px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info h5,
+    .social-media h5 {
+      color: #ffc107;
+    }
+
+    .contact-info p {
+      margin-bottom: 10px;
+    }
+
+    .social-media a {
+      color: #fff;
+      font-size: 24px;
+      margin-right: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .social-media a:hover {
+      color: #ffc107;
+    }
+
+    hr {
+      border-color: #fff;
+      margin: 20px 0;
+    }
+
+    .copyright {
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">
+      <a href="index.html">
+        <img src="IMCC Logo.jpg" alt="MES Senior College Logo" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="#">Events</a>
+      <a href="contactus.html">Contact Us</a>
+      <div class="dropdown">
+        <a href="#">Student <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="login.php">Login</a>
+          <a href="registration.html">Register</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Faculty <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="flogin.php">Login</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Image Gallery Section -->
+  <div class="container-gallery">
+    <h1>Image <span>Gallery</span></h1>
+
+    <div class="image-container">
+      <div class="image"><img src="yoga.jpg" alt="Yoga Session" /></div>
+      <div class="image"><img src="NSS.jpg" alt="NSS Activity" /></div>
+      <div class="image"><img src="ncc.jpg" alt="NCC Parade" /></div>
+      <div class="image"><img src="SPORTS.jpg" alt="Sports Event" /></div>
+      <div class="image"><img src="1.jpg" alt="Cultural Fest" /></div>
+      <div class="image"><img src="gallery1.jpeg" alt="College Building" /></div>
+      <div class="image"><img src="National-Sports-Day-4-Medium.jpg" alt="Sports Day" /></div>
+      <div class="image"><img src="yoga2.jpg" alt="Yoga Day" /></div>
+    </div>
+
+    <div class="popup-image">
+      <span>&times;</span>
+      <img src="yoga.jpg" alt="Popup Image" />
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-content">
+      <div class="contact-info">
+        <h5>Contact Information</h5>
+        <p>Email: info@messeniorcollegepune.edu</p>
+        <p>Phone: +91 1234567890</p>
+      </div>
+      <div class="social-media">
+        <h5>Follow Us</h5>
+        <a href="https://www.facebook.com/messeniorcollege"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <hr />
+    <div class="copyright">
+      <p>&copy; 2024 MES Senior College, Pune. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Popup Image -->
+  <script>
+    document.querySelectorAll('.image-container .image').forEach(image => {
+      image.onclick = () => {
+        document.querySelector('.popup-image').style.display = 'block';
+        document.querySelector('.popup-image img').src = image.querySelector('img').src;
+      }
+    });
+
+    document.querySelector('.popup-image span').onclick = () => {
+      document.querySelector('.popup-image').style.display = 'none';
+    }
+  </script>
+</body>
+
+</html>

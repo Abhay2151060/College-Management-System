@@ -1,0 +1,126 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2; /* Set your desired background color */
+    color: #333; /* Set your desired text color */
+}
+
+/* Header Styles */
+header {
+    background-color: #ffffff; /* Set your desired background color */
+    padding: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add shadow for depth */
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    color: #333; /* Set your desired text color */
+    margin: 0;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333; /* Set your desired text color */
+}
+
+/* Main Styles */
+main {
+    padding: 20px;
+}
+
+/* About Section Styles */
+#about {
+    margin-top: 50px;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.about-text {
+    width: 50%;
+}
+
+.about-text h2 {
+    font-size: 1.5em;
+    color: #333; /* Set your desired text color */
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #666; /* Set your desired text color */
+    margin-bottom: 15px;
+}
+
+.about-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #ffffff; /* Set your desired background color */
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid #ccc; /* Add border for separation */
+}
+
+footer p {
+    margin: 0;
+    color: #333; /* Set your desired text color */
+}
+
+/* Link Styles */
+a {
+    color: #007bff; /* Set your desired link color */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Button Styles */
+button {
+    background-color: #007bff; /* Set your desired button color */
+    color: #fff; /* Set your desired text color */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Add transition effect */
+}
+
+button:hover {
+    background-color: #0056b3; /* Set your desired hover color */
+}
